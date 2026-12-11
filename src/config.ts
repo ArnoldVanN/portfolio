@@ -1,3 +1,5 @@
+import type { StatusSource } from "@/components/StatusPill";
+
 export const nav = [
   { label: "About", href: "/#about" },
   { label: "Stack", href: "/#stack" },
@@ -19,6 +21,8 @@ export type Project = {
   tags: string[];
   href?: string;
   image?: { src: string; alt: string };
+  /** A Seer endpoint on a public dashboard, shown as a live status light and uptime. */
+  status?: StatusSource;
 };
 
 export const projects: Project[] = [
@@ -30,8 +34,20 @@ export const projects: Project[] = [
     href: "https://aquilahosting.com",
     image: {
       src: "/projects/aquila-hosting.webp",
-      alt: "Aquila Hosting server dashboard with CPU and memory usage charts",
+      alt: "Aquila Hosting server dashboard with resource usage charts and a live console",
     },
+    status: { host: "status.aquilahosting.com", endpoint: "aquila-website" },
+  },
+  {
+    title: "Aquila Community",
+    description: "Community forum for Aquila Hosting customers",
+    tags: ["Next.js", "TypeScript", "ConnectRPC", "Go"],
+    href: "https://community.aquilahosting.com",
+    image: {
+      src: "/projects/aquila-community.webp",
+      alt: "Aquila Community post announcing the official community Minecraft server",
+    },
+    status: { host: "status.aquilahosting.com", endpoint: "aquila-community" },
   },
   {
     title: "Seer",
@@ -41,7 +57,11 @@ export const projects: Project[] = [
     href: "https://github.com/ArnoldVanN/seer",
     image: {
       src: "/projects/seer.webp",
-      alt: "Seer endpoint page with uptime, availability bars and a response time chart",
+      alt: "Seer status page with uptime bars for sites and cluster services",
+    },
+    status: {
+      host: "status.arnovannieuwenhuyzen.com",
+      endpoint: "seer-arnovannieuwenhuyzen-com",
     },
   },
   {
@@ -52,7 +72,7 @@ export const projects: Project[] = [
     href: "https://github.com/ArnoldVanN/home-ops",
     image: {
       src: "/projects/home-ops.webp",
-      alt: "Seer status page showing uptime of the sites and services on home-ops",
+      alt: "Flux status dashboard showing the home-ops cluster in sync",
     },
   },
   {
@@ -62,7 +82,7 @@ export const projects: Project[] = [
     href: "https://github.com/arnoldvann/monotrack",
     image: {
       src: "/projects/monotrack.webp",
-      alt: "GitHub pull request checks from a Monotrack-driven CI pipeline",
+      alt: "Merged Monotrack release pull request with a generated changelog for Seer v0.1.7",
     },
   },
   {
@@ -83,6 +103,10 @@ export const projects: Project[] = [
     image: {
       src: "/projects/artist-portfolio.webp",
       alt: "Preview of greetvandewynckele.com",
+    },
+    status: {
+      host: "status.arnovannieuwenhuyzen.com",
+      endpoint: "greetvandewynckele-com",
     },
   },
 ];
